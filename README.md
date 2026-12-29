@@ -69,17 +69,7 @@ book   [levels]
 
 ## How it works
 
-```mermaid
-flowchart LR
-    I(["Index: order ID to place in queue"])
-    subgraph Asks["Sells, lowest price first"]
-        A1["Price 10100"] --> Q1["Order 1, 50 left"] --> Q2["Order 2, 30 left"]
-        A2["Price 10200"] --> Q3["Order 3, 20 left"]
-    end
-    I -.-> Q1
-    I -.-> Q2
-    I -.-> Q3
-```
+<img src="docs/structure.svg" alt="Each price holds a queue of orders, oldest first, and an index maps every order ID to its exact place" width="860">
 
 Each side is a sorted map of prices, and each price holds a first-in, first-out queue of orders. A hash index points straight at every waiting order, so finding one never means searching a queue.
 

@@ -1,0 +1,20 @@
+# Build up a book
+limit sell 1 10100 50
+limit sell 2 10100 30
+limit sell 3 10200 20
+limit buy  4 9900  40
+limit buy  5 9800  60
+book
+
+# Aggressive buy sweeps the 10100 level (order 1 then 2, time priority)
+limit buy 6 10150 100
+book
+
+# Cancel and reduce resting orders
+cancel 5
+reduce 6 5
+book
+
+# Market sell hits the best bids
+market sell 7 30
+book
